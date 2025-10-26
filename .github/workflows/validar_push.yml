@@ -1,0 +1,28 @@
+name: Push Branch Validator
+
+on:
+  push:
+    branches:
+      - '**'          # Ejecuta en cualquier rama
+      - '!main'       # Excepto main
+      - '!master'     # Excepto master
+
+jobs:
+  validate-branch-name:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check Branch Prefix
+        run: |
+          echo "🔍 Validando nombre de rama: ${{ github.ref_name }}"
+          BRANCH_NAME="${{ github.ref_name }}"
+          
+          if echo "$BRANCH_NAME" | grep -Eq '^(feature|bugfix|hotfix)/'; then
+            echo "✅ Nombre de rama válido: $BRANCH_NAME"
+          else
+            echo "❌ Nombre de rama inválido: $BRANCH_NAME"
+            echo "El nombre de la rama debe comenzar con: feature/, bugfix/ o hotfix/"
+            exit 1
+          fi
+
+#probando rama main
